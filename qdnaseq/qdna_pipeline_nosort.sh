@@ -32,7 +32,7 @@ mkdir -p logs
 
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=12G
-#SBATCH --account=reanalyses_auh
+#SBATCH --account=
 #SBATCH --output=logs/qdna_nosort.%j.out
 
 if [[ ${1:-} == "-h" || ${1:-} == "--help" ]]; then
