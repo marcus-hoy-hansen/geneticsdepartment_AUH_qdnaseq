@@ -19,3 +19,4 @@ qdnaseq_output/
 *.vcf
 *.tsv
 !control_log2.bed
+!README.md
