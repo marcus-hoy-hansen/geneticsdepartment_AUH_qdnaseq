@@ -1,5 +1,6 @@
 ped_file: ../samples/KGA/pedigree.ped
 ext: .cram
-control_bed: 99nretepf_log2.bed
+control_bed: control_log2.bed
+reference_fasta: ""
 output_dir: qdnaseq_output
 sample_limit: null

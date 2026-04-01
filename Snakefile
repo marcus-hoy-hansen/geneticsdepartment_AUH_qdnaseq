@@ -6,6 +6,7 @@ from pathlib import Path
 PED_FILE = config.get("ped_file", "../samples/KGA/pedigree.ped")
 FILE_EXT = config.get("ext", ".cram")
 CONTROL_BED = config.get("control_bed", "99nretepf_log2.bed")
+REFERENCE_FASTA = config.get("reference_fasta", "")
 SAMPLE_LIMIT = config.get("sample_limit")
 OUTPUT_DIR = config.get("output_dir", "qdnaseq_output")
 
@@ -63,10 +64,12 @@ rule run_qdnaseq_pipeline:
     params:
         output_dir=OUTPUT_DIR,
         control_bed=CONTROL_BED,
+        reference_fasta=REFERENCE_FASTA,
         pipeline_script=str(PIPELINE_SCRIPT.resolve()),
         resolver_script=str(RESOLVER_SCRIPT.resolve()),
     shell:
         "mkdir -p '{params.output_dir}' && "
         "cd '{params.output_dir}' && "
+        "REFERENCE_FASTA='{params.reference_fasta}' "
         "CONTROL_BED='{params.control_bed}' "
         "bash '{params.pipeline_script}' \"$(python '{params.resolver_script}' {wildcards.sample} --ext '{FILE_EXT}')\" {wildcards.sample}"
