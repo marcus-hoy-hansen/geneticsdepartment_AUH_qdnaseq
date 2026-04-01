@@ -18,3 +18,4 @@ qdnaseq_output/
 *.igv
 *.vcf
 *.tsv
+!control_log2.bed
