@@ -21,7 +21,7 @@ Environment overrides:
   THREADS           Samtools view threads
   SAMTOOLS_MEM      Samtools memory limit (default: 12G)
   BINSIZE           QDNAseq bin size in kb
-  QDNA_RSCRIPT      R script to run (default: qdna_stable7_cli.R)
+  QDNA_RSCRIPT      R script to run (default: qdna_stable_cli.R)
   CONTINUE_ABORTED  Default 1; set to 0 for a clean QDNAseq rerun
   FORCE_BAM         Set to 1 to rebuild BAM even if present
 
@@ -70,7 +70,7 @@ reference_fasta=${REFERENCE_FASTA:-/faststorage/project/MomaDiagnosticSamples-KG
 threads=${THREADS:-${SLURM_CPUS_PER_TASK:-2}}
 samtools_mem=${SAMTOOLS_MEM:-12G}
 binsize=${BINSIZE:-100}
-qdna_rscript=${QDNA_RSCRIPT:-$(dirname "$0")/qdna_stable7_cli.R}
+qdna_rscript=${QDNA_RSCRIPT:-$(dirname "$0")/qdna_stable_cli.R}
 plot_script=${PLOT_CHR_SCRIPT:-$(dirname "$0")/plot_chr_boxwhisker_utest.py}
 report_script=${REPORT_SCRIPT:-$(dirname "$0")/generate_sample_report.py}
 control_sample=${CONTROL_SAMPLE:-99nretepf}

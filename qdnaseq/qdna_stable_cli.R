@@ -14,7 +14,7 @@ continue_aborted <- "--continue-aborted" %in% args
 args <- args[args != "--continue-aborted"]
 
 if (length(args) < 2) {
-  stop("Usage: qdna_stable7_cli.R <sorted.bam> <sampleID> [binSize] [--continue-aborted]", call. = FALSE)
+  stop("Usage: qdna_stable_cli.R <sorted.bam> <sampleID> [binSize] [--continue-aborted]", call. = FALSE)
 }
 
 bamfile <- args[[1]]
